@@ -128,6 +128,7 @@ produces:
  @racketlink[run-tasks]{run-tasks} depends:
 
  1. @tt{schedule} - Add a new @tt{task*} to the private queue.
+ 
  2. @tt{yield} - Yield control to the next @tt{task*} in the private queue.
 }
 
