@@ -33,35 +33,35 @@ to complete once the scheduled task queue is empty.
 For example:
 
 @racketblock[
-(define (make-example-task label n)
-    (lambda ()
-        (let loop ((count 0))
-            (cond ((< count n)
-                   (printf "~a ~a~n" label count)
-                   (task-yield)
-                   (loop (+ count 1)))
-                  (else
-                   (list label count))))))
+ (define (make-example-task label n)
+   (lambda ()
+     (let loop ((count 0))
+       (cond ((< count n)
+              (printf "~a ~a~n" label count)
+              (task-yield)
+              (loop (+ count 1)))
+             (else
+              (list label count))))))
 
-(displayln
-    (run-tasks
-        (make-example-task 'a 2)
-        (make-example-task 'b 4)
-        (make-example-task 'c 3)))]
+ (displayln
+  (run-tasks
+   (make-example-task 'a 2)
+   (make-example-task 'b 4)
+   (make-example-task 'c 3)))]
 
 which produces the result:
 
 @racketresultblock[
-a 0
-b 0
-c 0
-a 1
-b 1
-c 1
-b 2
-c 2
-b 3
-(b 4)]
+ a 0
+ b 0
+ c 0
+ a 1
+ b 1
+ c 1
+ b 2
+ c 2
+ b 3
+ (b 4)]
 
 As can be seen from the preceding, execution of the three example tasks is
 interleaved due to the fact that each calls @racketlink[task-yield]{task-yield}
@@ -70,24 +70,24 @@ in its inner loop.
 @section[#:tag "api"]{API}
 
 @defproc[(run-tasks [thunk procedure?] ...) any]{
-    Invoke @racketlink[schedule-task!]{schedule-task!} for each of the given
-    @emph{thunks} then execute all tasks, in turn, until the queue is empty.
+ Invoke @racketlink[schedule-task!]{schedule-task!} for each of the given
+ @emph{thunks} then execute all tasks, in turn, until the queue is empty.
 
-    Each task @emph{thunk} will be invoked in a context where
-    @racketlink[task-yield]{task-yield} (q.v.) will work as expected.
+ Each task @emph{thunk} will be invoked in a context where
+ @racketlink[task-yield]{task-yield} (q.v.) will work as expected.
 
-    @tt{run-tasks} returns the value returned by the last task to complete or
-    @tt{#<void>} if it is called with no arguments when the queue is empty.
+ @tt{run-tasks} returns the value returned by the last task to complete or
+ @tt{#<void>} if it is called with no arguments when the queue is empty.
 }
 
 @defproc[(schedule-task! [thunk procedure?]) void?]{
-    Append the given @emph{thunk} to the end of the scheduled task queue.
+ Append the given @emph{thunk} to the end of the scheduled task queue.
 }
 
 @defproc[(task-yield) void?]{
-    Schedule a task that will resume the caller then invoke a continuation that
-    returns to the @racketlink[run-tasks]{run-tasks} loop.
+ Schedule a task that will resume the caller then invoke a continuation that
+ returns to the @racketlink[run-tasks]{run-tasks} loop.
 
-    I.e. this procedure yields the caller's current time slice to the next task
-    in the queue after having scheduled a task to resume itself.
+ I.e. this procedure yields the caller's current time slice to the next task
+ in the queue after having scheduled a task to resume itself.
 }
