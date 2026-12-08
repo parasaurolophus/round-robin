@@ -85,6 +85,7 @@
                   (list label count))))))
 
     (displayln
-      (run-tasks (make-example-task 'a 2)
-                 (make-example-task 'b 4)
-                 (make-example-task 'c 3)))))
+      (run-tasks
+        (make-example-task 'a 2)
+        (make-example-task 'b 4)
+        (make-example-task 'c 3)))))

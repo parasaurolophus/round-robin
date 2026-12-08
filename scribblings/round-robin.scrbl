@@ -30,6 +30,43 @@ task to yield its current time-slice to the next task in the queue. The
 @racketlink[run-tasks]{run-tasks} procedure returns the value of the last task
 to complete once the scheduled task queue is empty.
 
+For example:
+
+@racketblock[
+(define (make-example-task label n)
+    (lambda ()
+        (let loop ((count 0))
+            (cond ((< count n)
+                   (printf "~a ~a~n" label count)
+                   (task-yield)
+                   (loop (+ count 1)))
+                  (else
+                   (list label count))))))
+
+(displayln
+    (run-tasks
+        (make-example-task 'a 2)
+        (make-example-task 'b 4)
+        (make-example-task 'c 3)))]
+
+which produces the result:
+
+@racketresultblock[
+a 0
+b 0
+c 0
+a 1
+b 1
+c 1
+b 2
+c 2
+b 3
+(b 4)]
+
+As can be seen from the preceding, execution of the three example tasks is
+interleaved due to the fact that each calls @racketlink[task-yield]{task-yield}
+in its inner loop.
+
 @section[#:tag "api"]{API}
 
 @defproc[(run-tasks [thunk procedure?] ...) any]{
